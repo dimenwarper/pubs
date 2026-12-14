@@ -1,0 +1,154 @@
+/* Plato's Basis hero animation. Everything is scoped under .hero-anim. */
+.hero-anim {
+  position: relative;
+  container-type: inline-size;
+  background: #05080f;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero-anim .ha-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.hero-anim canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-anim .ha-head {
+  position: absolute;
+  left: 3.4%;
+  top: 4.6%;
+  max-width: 46%;
+  pointer-events: none;
+}
+.hero-anim .ha-kicker {
+  font-size: clamp(9px, 1.25cqw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+.hero-anim .ha-title {
+  margin-top: 0.35em;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(14px, 2.55cqw, 25px);
+  line-height: 1.18;
+  color: #f8fafc;
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.85);
+}
+.hero-anim .ha-formula {
+  position: absolute;
+  right: 3.4%;
+  top: 5.2%;
+  max-width: 50%;
+  text-align: right;
+  font-size: clamp(12px, 2.05cqw, 20px);
+  color: #e2e8f0;
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.9);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero-anim .ha-formula .katex { font-size: 1.08em; }
+.hero-anim .ha-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 5.5% 3.4% 2.6%;
+  background: linear-gradient(to top, rgba(5, 8, 15, 0.94) 38%, rgba(5, 8, 15, 0));
+  font-size: clamp(11.5px, 1.68cqw, 15.5px);
+  line-height: 1.5;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+.hero-anim .ha-caption b { color: #f8fafc; font-weight: 650; }
+.hero-anim .ha-caption .c { color: #38bdf8; font-weight: 650; }
+.hero-anim .ha-caption .o { color: #fb923c; font-weight: 650; }
+.hero-anim .ha-caption .a { color: #fbbf24; font-weight: 650; }
+.hero-anim .ha-caption .g { color: #34d399; font-weight: 650; }
+.hero-anim .ha-caption .p { color: #fb7185; font-weight: 650; }
+.hero-anim .ha-caption :is(.c, .o, .a, .g, .p) b { color: inherit; }
+.hero-anim .ha-in { animation: ha-in 0.55s ease both; }
+@keyframes ha-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-anim .ha-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 11px;
+  background: #0b1222;
+  border-top: 1px solid #1e293b;
+}
+.hero-anim .ha-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #334155;
+  background: #111a2e;
+  color: #e2e8f0;
+  cursor: pointer;
+  padding: 0;
+}
+.hero-anim .ha-play:hover { border-color: #38bdf8; color: #38bdf8; }
+.hero-anim .ha-chapters {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.hero-anim .ha-chapters:focus-visible { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5); border-radius: 4px; }
+.hero-anim .ha-chap { min-width: 0; padding: 6px 0 0; }
+.hero-anim .ha-track {
+  height: 3px;
+  border-radius: 2px;
+  background: #1e293b;
+  overflow: hidden;
+}
+.hero-anim .ha-fill { height: 100%; width: 0; background: #38bdf8; }
+.hero-anim .ha-lbl {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+.hero-anim .ha-chap:hover .ha-lbl { color: #94a3b8; }
+.hero-anim .ha-chap.active .ha-lbl { color: #e2e8f0; }
+.hero-anim .ha-note {
+  flex: none;
+  font-size: 10.5px;
+  color: #475569;
+  white-space: nowrap;
+}
+
+@container (max-width: 640px) {
+  .hero-anim .ha-head { max-width: 62%; }
+  .hero-anim .ha-formula {
+    left: 3.4%;
+    right: auto;
+    top: 21%;
+    max-width: 94%;
+    text-align: left;
+  }
+  .hero-anim .ha-note { display: none; }
+  .hero-anim .ha-lbl { font-size: 10px; }
+}
